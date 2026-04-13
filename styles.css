@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+}
+
+.summary-card {
+    display: flex;
+    justify-content: space-around;
+    padding: 30px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-item {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.summary-item span:first-child {
+    display: block;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.summary-item span:last-child {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.summary-item.net span:last-child {
+    color: #28a745;
+    font-size: 1.8rem;
+}
+
+.form-section {
+    padding: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.form-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-section:nth-child(3) h2 { color: #28a745; } /* Income */
+.form-section:nth-child(4) h2 { color: #dc3545; } /* Expense */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+input, select, button {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4facfe;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+}
+
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.transactions-section {
+    padding: 30px;
+}
+
+.transactions-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#transactionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.transaction {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.transaction:hover {
+    transform: translateY(-2px);
+}
+
+.transaction.income {
+    border-left: 5px solid #28a745;
+    background: #d4edda;
+}
+
+.transaction.expense {
+    border-left: 5px solid #dc3545;
+    background: #f8d7da;
+}
+
+.transaction-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction strong {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.transaction small {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.category {
+    background: rgba(0,0,0,0.1);
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.amount {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.income .amount { color: #28a745; }
+.expense .amount { color: #dc3545; }
+
+.delete-btn {
+    background: #dc3545;
+    padding: 10px 15px;
+    margin-left: 20px;
+    font-size: 1.1rem;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+}
+
+.error {
+    padding: 15px;
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 10px;
+    margin: 20px 30px;
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    
+    .summary-card {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    form {
+        grid-template-columns: 1fr;
+    }
+    
+    .transaction {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .amount {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+    
+    .delete-btn {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 { font-size: 2rem; }
+    .form-section, .transactions-section { padding: 20px; }
+}
+
